@@ -95,6 +95,10 @@
       "note": "",
       "sources": [
         {
+          "type": "hls",
+          "url": "https://tv-trtkurdi.medya.trt.com.tr/master_1440.m3u8"
+        },
+        {
           "type": "web",
           "url": "https://www.trtkurdi.com.tr/zindi-tv"
         },
@@ -166,6 +170,10 @@
       "dialect": "Kurmancî",
       "note": "",
       "sources": [
+        {
+          "type": "hls",
+          "url": "https://live.jintv.org/medialive/jintv.m3u8"
+        },
         {
           "type": "youtube",
           "channel": "UCoesi1_0U2OGyrEVoove3dg"
