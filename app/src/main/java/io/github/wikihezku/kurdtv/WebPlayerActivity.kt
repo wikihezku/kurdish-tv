@@ -96,6 +96,7 @@ class WebPlayerActivity : AppCompatActivity() {
             override fun onPageFinished(view: WebView, url: String) {
                 if (!pageError) message.visibility = View.GONE
                 if (source?.type == SourceType.WEB) runFill(if (fillWanted) "true" else "false", null)
+                view.evaluateJavascript(SOUND_JS, null)
             }
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
@@ -133,7 +134,7 @@ class WebPlayerActivity : AppCompatActivity() {
         } else {
             "https://www.youtube.com/embed/live_stream?channel=${src.youtubeChannel}&"
         }
-        val url = embed + "autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=" + Uri.encode(origin)
+        val url = embed + "autoplay=1&mute=0&playsinline=1&rel=0&enablejsapi=1&origin=" + Uri.encode(origin)
         val html = """
             <!DOCTYPE html>
             <html><head>
@@ -143,8 +144,24 @@ class WebPlayerActivity : AppCompatActivity() {
               iframe { position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
             </style>
             </head><body>
-            <iframe src="$url" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            <iframe id="yt" src="$url" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
               allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <script>
+              // Asks YouTube's player to play with sound for the first 30 seconds
+              (function(){
+                var f = document.getElementById('yt'), n = 0;
+                function send(func, args){
+                  f.contentWindow.postMessage(JSON.stringify({event: 'command', func: func, args: args || []}), '*');
+                }
+                var t = setInterval(function(){
+                  n++;
+                  f.contentWindow.postMessage(JSON.stringify({event: 'listening', id: 'yt'}), '*');
+                  send('unMute');
+                  send('setVolume', [100]);
+                  if (n >= 30) clearInterval(t);
+                }, 1000);
+              })();
+            </script>
             </body></html>
         """.trimIndent()
         web.loadDataWithBaseURL("$origin/", html, "text/html", "utf-8", null)
@@ -332,6 +349,28 @@ class WebPlayerActivity : AppCompatActivity() {
         private const val POINTER_IDLE_MS = 6000L
         private const val LONG_PRESS_MS = 700L
         private const val STEP_DP = 10f
+
+        // Turns the sound on for the page's videos during the first 40 seconds,
+        // because many players start muted
+        private val SOUND_JS = """
+            (function(){
+              if (window.__ktvSound) return;
+              window.__ktvSound = true;
+              var n = 0;
+              var t = setInterval(function(){
+                n++;
+                var vs = document.querySelectorAll('video');
+                for (var i = 0; i < vs.length; i++) {
+                  var v = vs[i];
+                  if (v.muted || v.volume < 1) {
+                    try { v.muted = false; v.volume = 1; v.removeAttribute('muted'); } catch (e) {}
+                    if (v.paused) { try { var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {} }
+                  }
+                }
+                if (n >= 40) clearInterval(t);
+              }, 1000);
+            })();
+        """.trimIndent()
 
         // Makes the page's biggest video (or player frame) fill the screen and starts it;
         // keeps retrying for 40 seconds because players often load late

@@ -16,7 +16,7 @@ Each channel plays from the channel's own official source, in this order of pref
 - **Hold OK** on a channel to choose another source, for example the official page instead of YouTube.
 - In the player, **Channel up / Channel down** switch to the previous or next channel.
 - If a channel doesn't play, a message shows. Press **OK** there to choose another source.
-- On a web page, the page's video fills the screen by itself and starts playing.
+- On a web page, the page's video fills the screen by itself and starts playing with sound.
 - On a web page or YouTube, the **arrow keys** show a pointer and move it. **OK** clicks where the pointer is, for example on YouTube's full-screen button. At the edge of the screen the pointer scrolls the page. The pointer hides after a few seconds.
 - With no pointer showing, **OK** on a web page switches between the full-screen video and the whole page.
 - **Hold OK** (or **Menu**) on a web page or YouTube to choose another source. **Back** hides the pointer first, then returns to the list.
