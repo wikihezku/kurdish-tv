@@ -144,6 +144,23 @@
       ]
     },
     {
+      "id": "nuce-tv",
+      "name": "Nûçe TV",
+      "dialect": "Kurmancî, Soranî",
+      "note": "News",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://nucetv.net/live-tv"
+        },
+        {
+          "type": "web",
+          "url": "https://www.youtube.com/@nucenutv/live",
+          "label": "YouTube page"
+        }
+      ]
+    },
+    {
       "id": "jin",
       "name": "Jin TV",
       "dialect": "Kurmancî",
@@ -298,18 +315,6 @@
         {
           "type": "web",
           "url": "https://www.peyam.net/live.aspx"
-        }
-      ]
-    },
-    {
-      "id": "speda",
-      "name": "Speda TV",
-      "dialect": "Soranî, Kurmancî",
-      "note": "",
-      "sources": [
-        {
-          "type": "web",
-          "url": "https://www.speda.net/tv1/"
         }
       ]
     },
