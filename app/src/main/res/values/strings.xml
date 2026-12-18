@@ -24,4 +24,9 @@
     <string name="app_allow_title">Allow installing</string>
     <string name="app_allow_message">Android needs your permission for Kurdish TV to install its own updates. On the next screen, turn on Allow from this source, then press Back and choose Update app again.</string>
     <string name="app_allow_yes">Open settings</string>
+    <string name="web_hint">Arrows move the pointer, OK clicks. With no pointer, OK switches full-screen video on or off. Hold OK for other sources.</string>
+    <string name="web_hint_youtube">Arrows move the pointer, OK clicks. Hold OK for other sources.</string>
+    <string name="web_full">Full-screen video</string>
+    <string name="web_page">Whole page. Press OK again for full-screen video.</string>
+    <string name="web_no_video">No video found on this page yet. Use the arrows and OK to press play.</string>
 </resources>
