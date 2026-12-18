@@ -25,6 +25,10 @@
       "note": "",
       "sources": [
         {
+          "type": "hls",
+          "url": "https://live.rudaw.net/hls/rudaw-tv/master.m3u8"
+        },
+        {
           "type": "web",
           "url": "https://www.rudaw.net/kurmanci/live-tv"
         },
@@ -128,6 +132,10 @@
         {
           "type": "web",
           "url": "https://sterktv.org/live"
+        },
+        {
+          "type": "hls",
+          "url": "https://zindi.sterk.tv/live/sterk.m3u8"
         }
       ]
     },
@@ -210,6 +218,22 @@
       ]
     },
     {
+      "id": "welat",
+      "name": "Welat TV",
+      "dialect": "Kurmancî (Badînî)",
+      "note": "",
+      "sources": [
+        {
+          "type": "hls",
+          "url": "https://stream.badinan.xyz/welat/tv/playlist.m3u8"
+        },
+        {
+          "type": "web",
+          "url": "https://welattv.net/"
+        }
+      ]
+    },
+    {
       "id": "med-muzik",
       "name": "Med Müzik",
       "dialect": "Kurmancî (music)",
@@ -239,6 +263,10 @@
       "dialect": "Soranî, Kurmancî",
       "note": "",
       "sources": [
+        {
+          "type": "hls",
+          "url": "https://5a3ed7a72ed4b.streamlock.net:443/live/_definst_/myStream/playlist.m3u8"
+        },
         {
           "type": "web",
           "url": "https://www.kurdistantv.net/sorani/rastawxo"
@@ -273,6 +301,10 @@
       "note": "",
       "sources": [
         {
+          "type": "hls",
+          "url": "https://stream.kurdmax.tv/app/kurdmax-sorani1/ts:playlist.m3u8"
+        },
+        {
           "type": "youtube",
           "channel": "UC2-BKWY5KBdnfsd7HIgRrgg"
         },
@@ -288,6 +320,10 @@
       "dialect": "Soranî",
       "note": "",
       "sources": [
+        {
+          "type": "hls",
+          "url": "https://stream.kurdmaxshow.tv/app/kurdmaxshow-sorani/llhls.m3u8"
+        },
         {
           "type": "web",
           "url": "https://kurdmaxshow.tv/live-stream"
@@ -316,6 +352,10 @@
       "dialect": "Soranî, Kurmancî",
       "note": "",
       "sources": [
+        {
+          "type": "hls",
+          "url": "https://media2.streambrothers.com:1936/8218/8218/playlist.m3u8"
+        },
         {
           "type": "youtube",
           "channel": "UCc1QOuV4_uZYQdmWm-Ic49w"
@@ -357,8 +397,12 @@
       "note": "",
       "sources": [
         {
+          "type": "hls",
+          "url": "https://live.host247.net/gk/gksat/playlist.m3u8"
+        },
+        {
           "type": "web",
-          "url": "https://www.gksat.tv/live.aspx"
+          "url": "https://www.gksat.tv/"
         }
       ]
     },
@@ -368,6 +412,10 @@
       "dialect": "Kurdish, Turkmen, Arabic",
       "note": "",
       "sources": [
+        {
+          "type": "hls",
+          "url": "https://live.kirkuklive.live/hls/stream/index.m3u8"
+        },
         {
           "type": "web",
           "url": "https://kirkuktv.net/KU/Live"
@@ -411,6 +459,22 @@
         {
           "type": "web",
           "url": "https://www.persianagroup.tv/live.html?ch=kurd4"
+        }
+      ]
+    },
+    {
+      "id": "afarin",
+      "name": "Afarin TV",
+      "dialect": "Kurdish",
+      "note": "",
+      "sources": [
+        {
+          "type": "hls",
+          "url": "https://65f16f0fdfc51.streamlock.net:443/afarinTV/livestream/playlist.m3u8"
+        },
+        {
+          "type": "web",
+          "url": "https://afarin.tv/"
         }
       ]
     }
