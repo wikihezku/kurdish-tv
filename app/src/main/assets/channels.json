@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "updated": "2026-12-18",
+  "channels": [
+    {
+      "id": "zarok-kurmanci",
+      "name": "Zarok TV Kurmancî",
+      "dialect": "Kurmancî",
+      "note": "Kids",
+      "sources": [
+        {
+          "type": "hls",
+          "url": "https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8"
+        },
+        {
+          "type": "web",
+          "url": "https://zaroktv.com.tr/wesan_kurmanci/"
+        }
+      ]
+    },
+    {
+      "id": "rudaw",
+      "name": "Rudaw",
+      "dialect": "Kurmancî, Soranî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.rudaw.net/kurmanci/live-tv"
+        },
+        {
+          "type": "youtube",
+          "channel": "UCzbSo3zChR2LK7Fwmanro7A"
+        }
+      ]
+    },
+    {
+      "id": "waar",
+      "name": "Waar TV",
+      "dialect": "Kurmancî (Badînî), Soranî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.waarmedia.com/live-streaming"
+        },
+        {
+          "type": "youtube",
+          "channel": "UC-pSUvJv-A0gtPHiUC4fyOA"
+        }
+      ]
+    },
+    {
+      "id": "kurdistan24",
+      "name": "Kurdistan 24",
+      "dialect": "Kurmancî, Soranî",
+      "note": "",
+      "sources": [
+        {
+          "type": "youtube",
+          "channel": "UC3RHl2mbrQbHeXdY15NmXZw"
+        },
+        {
+          "type": "web",
+          "url": "https://www.kurdistan24.net/kmr/live"
+        },
+        {
+          "type": "web",
+          "url": "https://www.kurdistan24.net/ckb/live",
+          "label": "Official page, Soranî"
+        }
+      ]
+    },
+    {
+      "id": "ronahi",
+      "name": "Ronahî TV",
+      "dialect": "Kurmancî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://ronahi.tv/live"
+        },
+        {
+          "type": "web",
+          "url": "https://www.youtube.com/@ronahich/live",
+          "label": "YouTube page"
+        }
+      ]
+    },
+    {
+      "id": "trt-kurdi",
+      "name": "TRT Kurdî",
+      "dialect": "Kurmancî, Zazakî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.trtkurdi.com.tr/zindi-tv"
+        },
+        {
+          "type": "web",
+          "url": "https://www.tabii.com/tr/watch/live/trtkurdi",
+          "label": "tabii"
+        },
+        {
+          "type": "web",
+          "url": "https://www.youtube.com/@trtkurdi/live",
+          "label": "YouTube page"
+        }
+      ]
+    },
+    {
+      "id": "sterk",
+      "name": "Stêrk TV",
+      "dialect": "Kurmancî, Soranî, Kirmanckî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.youtube.com/@sterktvzindi/live",
+          "label": "YouTube page"
+        },
+        {
+          "type": "web",
+          "url": "https://sterktv.org/live"
+        }
+      ]
+    },
+    {
+      "id": "medya-haber",
+      "name": "Medya Haber TV",
+      "dialect": "Kurmancî, Turkish",
+      "note": "",
+      "sources": [
+        {
+          "type": "youtube",
+          "video": "otBzstJGtw4"
+        },
+        {
+          "type": "youtube",
+          "channel": "UC9iNphB47yGrxMgFd2uVHXQ"
+        }
+      ]
+    },
+    {
+      "id": "jin",
+      "name": "Jin TV",
+      "dialect": "Kurmancî",
+      "note": "",
+      "sources": [
+        {
+          "type": "youtube",
+          "channel": "UCoesi1_0U2OGyrEVoove3dg"
+        },
+        {
+          "type": "web",
+          "url": "https://jintv.net/ku/"
+        }
+      ]
+    },
+    {
+      "id": "cira",
+      "name": "Çira TV",
+      "dialect": "Kurmancî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.youtube.com/@CiraTVCHANNEL/live",
+          "label": "YouTube page"
+        }
+      ]
+    },
+    {
+      "id": "rojava-tv",
+      "name": "Rojava TV",
+      "dialect": "Kurmancî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://rojavatv.net/zindi-2/"
+        }
+      ]
+    },
+    {
+      "id": "med-muzik",
+      "name": "Med Müzik",
+      "dialect": "Kurmancî (music)",
+      "note": "Music",
+      "sources": [
+        {
+          "type": "web",
+          "url": "http://medmuzik.tv/"
+        }
+      ]
+    },
+    {
+      "id": "zarok-sorani",
+      "name": "Zarok TV Soranî",
+      "dialect": "Soranî",
+      "note": "Kids",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://zaroktv.com.tr/wesan_sorani/"
+        }
+      ]
+    },
+    {
+      "id": "kurdistan-tv",
+      "name": "Kurdistan TV",
+      "dialect": "Soranî, Kurmancî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.kurdistantv.net/sorani/rastawxo"
+        },
+        {
+          "type": "web",
+          "url": "https://www.youtube.com/c/KurdistanTVofficial/live",
+          "label": "YouTube page"
+        }
+      ]
+    },
+    {
+      "id": "kurdsat-news",
+      "name": "Kurdsat News",
+      "dialect": "Soranî",
+      "note": "",
+      "sources": [
+        {
+          "type": "youtube",
+          "channel": "UCmD1-nTNHHRp5wtkg_e4ORA"
+        },
+        {
+          "type": "web",
+          "url": "https://news.kurdsat.tv/ckb/watch-live"
+        }
+      ]
+    },
+    {
+      "id": "kurdmax",
+      "name": "KurdMax",
+      "dialect": "Soranî, Kurmancî",
+      "note": "",
+      "sources": [
+        {
+          "type": "youtube",
+          "channel": "UC2-BKWY5KBdnfsd7HIgRrgg"
+        },
+        {
+          "type": "web",
+          "url": "https://www.kurdmax.tv/live-stream"
+        }
+      ]
+    },
+    {
+      "id": "kurdmax-show",
+      "name": "KurdMax Show",
+      "dialect": "Soranî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://kurdmaxshow.tv/live-stream"
+        }
+      ]
+    },
+    {
+      "id": "knn",
+      "name": "KNN",
+      "dialect": "Soranî",
+      "note": "",
+      "sources": [
+        {
+          "type": "youtube",
+          "channel": "UCjfXlHa9erZeaxsOvFk1yeg"
+        },
+        {
+          "type": "web",
+          "url": "https://www.knnc.net/live1.aspx"
+        }
+      ]
+    },
+    {
+      "id": "payam",
+      "name": "Payam TV",
+      "dialect": "Soranî, Kurmancî",
+      "note": "",
+      "sources": [
+        {
+          "type": "youtube",
+          "channel": "UCc1QOuV4_uZYQdmWm-Ic49w"
+        },
+        {
+          "type": "web",
+          "url": "https://www.peyam.net/live.aspx"
+        }
+      ]
+    },
+    {
+      "id": "speda",
+      "name": "Speda TV",
+      "dialect": "Soranî, Kurmancî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.speda.net/tv1/"
+        }
+      ]
+    },
+    {
+      "id": "speda-drama",
+      "name": "Speda Drama",
+      "dialect": "Soranî, Kurmancî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.speda.net/tv2/"
+        }
+      ]
+    },
+    {
+      "id": "zagros",
+      "name": "Zagros TV",
+      "dialect": "Soranî, Kurmancî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.zagrosnews.net/ar/live"
+        }
+      ]
+    },
+    {
+      "id": "gk",
+      "name": "GK TV",
+      "dialect": "Soranî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.gksat.tv/live.aspx"
+        }
+      ]
+    },
+    {
+      "id": "kirkuk-tv",
+      "name": "Kirkuk TV",
+      "dialect": "Kurdish, Turkmen, Arabic",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://kirkuktv.net/KU/Live"
+        }
+      ]
+    },
+    {
+      "id": "komala",
+      "name": "Komala TV",
+      "dialect": "Soranî, Persian",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://tvkomala.com/#ktv-live"
+        },
+        {
+          "type": "youtube",
+          "channel": "UCOfB7G0L-MbQ_0AMjQU7eig"
+        }
+      ]
+    },
+    {
+      "id": "sahar-kurdish",
+      "name": "Sahar Kurdish",
+      "dialect": "Soranî",
+      "note": "May only play in Iran",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://sepehrtv.ir/live/sahar3"
+        }
+      ]
+    },
+    {
+      "id": "4kurd",
+      "name": "4 Kurd",
+      "dialect": "Soranî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.persianagroup.tv/live.html?ch=kurd4"
+        }
+      ]
+    }
+  ]
+}

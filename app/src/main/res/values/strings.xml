@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Kurdish TV</string>
+    <string name="update_list">Update list</string>
+    <string name="list_address">List address</string>
+    <string name="list_address_help">The app downloads the channel list from this address when it starts. Leave it empty to use only the built-in list.</string>
+    <string name="save">Save</string>
+    <string name="reset">Default</string>
+    <string name="cancel">Cancel</string>
+    <string name="status_count">%1$d channels. OK opens a channel, hold OK to choose its source.</string>
+    <string name="updating">Looking for a newer channel list…</string>
+    <string name="updated">Channel list is up to date: %1$d channels. Hold OK on a channel to choose its source.</string>
+    <string name="update_failed">Couldn\'t update the channel list (%1$s). Showing the saved list of %2$d channels.</string>
+    <string name="no_address">No list address is set, so the built-in list is used.</string>
+    <string name="loading">Opening %1$s…</string>
+    <string name="play_failed">%1$s doesn\'t play right now (%2$s). Press OK to choose another source, or Back to return.</string>
+    <string name="page_failed">%1$s\'s page didn\'t load (%2$s). Press OK to choose another source, or Back to return.</string>
+</resources>
