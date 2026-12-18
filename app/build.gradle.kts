@@ -17,8 +17,11 @@ android {
         versionCode = buildNumber
         versionName = "0.1.$buildNumber"
         // Where the app looks for a newer channel list
-        // Empty while the repository is private; the built-in list is used
-        buildConfigField("String", "LIST_URL", "\"\"")
+        buildConfigField(
+            "String",
+            "LIST_URL",
+            "\"https://raw.githubusercontent.com/wikihezku/kurdish-tv/main/app/src/main/assets/channels.json\"",
+        )
     }
 
     signingConfigs {

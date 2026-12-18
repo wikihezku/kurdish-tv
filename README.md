@@ -30,8 +30,9 @@ Each channel has an `id`, a `name`, a `dialect`, and one or more `sources`:
 {"type": "web", "url": "https://example.org/live", "label": "Official page"}
 ```
 
-Each new build carries the newest list. The app can also download the list from a public address:
-put it under **List address**, and the app fetches it every time it starts.
+Each new build carries the newest list. Every time it starts, the app also downloads `app/src/main/assets/channels.json`
+from `main` on GitHub, so a change to that file reaches the TV without a new build.
+**List address** sets another address; **Default** goes back to GitHub, and an empty address uses only the built-in list.
 If the download fails, the app says so and keeps the list it already has.
 
 Only add sources that the channel itself publishes: its own website, its own YouTube channel or its own app.
@@ -40,6 +41,10 @@ Only add sources that the channel itself publishes: its own website, its own You
 
 Every push to `main` builds the app on GitHub Actions. The newest file is on the **latest** release.
 All builds are signed with the same key (`app/debug.keystore`), so a new build installs over the old one.
+
+When the app starts, it checks the **latest** release. If a newer build is there, an **Update app** button shows on the main screen:
+it downloads the new file and opens Android's installer. The first time, Android asks you to allow Kurdish TV to install apps
+(**Allow from this source**). Updating keeps your settings.
 
 ## Building on a computer
 

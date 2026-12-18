@@ -21,6 +21,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var repo: ChannelRepo
     private lateinit var status: TextView
     private lateinit var grid: RecyclerView
+    private lateinit var appUpdateButton: Button
+    private var appUpdate: AppUpdate? = null
+    private var downloading = false
+    private var mainStatus: CharSequence = ""
+    private var appNote: String? = null
     private val adapter = ChannelAdapter(
         onOpen = { Launcher.open(this, it) },
         onChoose = { Launcher.choose(this, it) },
@@ -39,11 +44,20 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.update_button).setOnClickListener { update(manual = true) }
         findViewById<Button>(R.id.address_button).setOnClickListener { editAddress() }
+        appUpdateButton = findViewById(R.id.app_update_button)
+        appUpdateButton.setOnClickListener { appUpdate?.let { askToUpdate(it) } }
 
         val local = repo.loadLocal()
         show(local.channels)
-        status.text = local.warning ?: getString(R.string.status_count, local.channels.size)
+        setStatus(local.warning ?: getString(R.string.status_count, local.channels.size))
         update(manual = false)
+        checkAppUpdate()
+    }
+
+    // Shows a status line; a failed app update check stays visible under it
+    private fun setStatus(text: CharSequence) {
+        mainStatus = text
+        status.text = appNote?.let { "$text\n$it" } ?: text
     }
 
     private fun show(channels: List<Channel>) {
@@ -55,17 +69,74 @@ class MainActivity : AppCompatActivity() {
     // Fetches the newest list; failures are always shown, never hidden
     private fun update(manual: Boolean) {
         if (repo.listUrl.isBlank()) {
-            if (manual) status.text = getString(R.string.no_address)
+            if (manual) setStatus(getString(R.string.no_address))
             return
         }
-        status.text = getString(R.string.updating)
+        setStatus(getString(R.string.updating))
         lifecycleScope.launch {
             val result = withContext(Dispatchers.IO) { runCatching { repo.download() } }
             result.onSuccess {
                 show(it)
-                status.text = getString(R.string.updated, it.size)
+                setStatus(getString(R.string.updated, it.size))
             }.onFailure {
-                status.text = getString(R.string.update_failed, it.message ?: it.javaClass.simpleName, adapter.itemCount)
+                setStatus(getString(R.string.update_failed, it.message ?: it.javaClass.simpleName, adapter.itemCount))
+            }
+        }
+    }
+
+    // Looks for a newer app file on GitHub and shows the Update button when there is one
+    private fun checkAppUpdate() {
+        lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) { runCatching { Updater.check() } }
+            result.onSuccess { found ->
+                appUpdate = found
+                appUpdateButton.visibility = if (found == null) View.GONE else View.VISIBLE
+                if (found != null) appUpdateButton.text = getString(R.string.app_update, found.versionName)
+            }.onFailure {
+                appNote = getString(R.string.app_check_failed, it.message ?: it.javaClass.simpleName)
+                setStatus(mainStatus)
+            }
+        }
+    }
+
+    private fun askToUpdate(update: AppUpdate) {
+        if (downloading) return
+        if (!Updater.canInstall(this)) {
+            AlertDialog.Builder(this)
+                .setTitle(R.string.app_allow_title)
+                .setMessage(R.string.app_allow_message)
+                .setPositiveButton(R.string.app_allow_yes) { _, _ -> Updater.openInstallSetting(this) }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+            return
+        }
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.app_update_title, update.versionName))
+            .setMessage(getString(R.string.app_update_message, update.versionName, BuildConfig.VERSION_NAME))
+            .setPositiveButton(R.string.app_update_yes) { _, _ -> downloadUpdate(update) }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun downloadUpdate(update: AppUpdate) {
+        downloading = true
+        appUpdateButton.isEnabled = false
+        setStatus(getString(R.string.app_downloading, update.versionName, 0))
+        lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    Updater.download(this@MainActivity, update) { percent ->
+                        runOnUiThread { setStatus(getString(R.string.app_downloading, update.versionName, percent)) }
+                    }
+                }
+            }
+            downloading = false
+            appUpdateButton.isEnabled = true
+            result.onSuccess { file ->
+                setStatus(getString(R.string.status_count, adapter.itemCount))
+                Updater.install(this@MainActivity, file)
+            }.onFailure {
+                setStatus(getString(R.string.app_download_failed, it.message ?: it.javaClass.simpleName))
             }
         }
     }

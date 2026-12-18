@@ -2,7 +2,7 @@
     <string name="app_name">Kurdish TV</string>
     <string name="update_list">Update list</string>
     <string name="list_address">List address</string>
-    <string name="list_address_help">The app downloads the channel list from this address when it starts. Leave it empty to use only the built-in list.</string>
+    <string name="list_address_help">The app downloads the channel list from this address when it starts. Default uses the list on GitHub. Leave it empty to use only the built-in list.</string>
     <string name="save">Save</string>
     <string name="reset">Default</string>
     <string name="cancel">Cancel</string>
@@ -14,4 +14,14 @@
     <string name="loading">Opening %1$s…</string>
     <string name="play_failed">%1$s doesn\'t play right now (%2$s). Press OK to choose another source, or Back to return.</string>
     <string name="page_failed">%1$s\'s page didn\'t load (%2$s). Press OK to choose another source, or Back to return.</string>
+    <string name="app_update">Update app to %1$s</string>
+    <string name="app_update_title">New version %1$s</string>
+    <string name="app_update_message">Download version %1$s from GitHub and install it? You are using %2$s. Your settings stay as they are.</string>
+    <string name="app_update_yes">Download</string>
+    <string name="app_downloading">Downloading version %1$s… %2$d%%</string>
+    <string name="app_download_failed">Couldn\'t download the new version (%1$s).</string>
+    <string name="app_check_failed">Couldn\'t check for a new app version (%1$s).</string>
+    <string name="app_allow_title">Allow installing</string>
+    <string name="app_allow_message">Android needs your permission for Kurdish TV to install its own updates. On the next screen, turn on Allow from this source, then press Back and choose Update app again.</string>
+    <string name="app_allow_yes">Open settings</string>
 </resources>
