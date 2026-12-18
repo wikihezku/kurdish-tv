@@ -200,7 +200,12 @@
       "sources": [
         {
           "type": "web",
-          "url": "https://www.youtube.com/@CiraTVCHANNEL/live",
+          "url": "https://ciratv.com/wesana-zindi/",
+          "label": "Official live page"
+        },
+        {
+          "type": "web",
+          "url": "https://www.youtube.com/@ciratv/live",
           "label": "YouTube page"
         }
       ]
