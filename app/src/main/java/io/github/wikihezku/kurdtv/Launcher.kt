@@ -20,7 +20,7 @@ object Launcher {
 
     // Lets the viewer pick which of the channel's sources to play
     fun choose(context: Context, channel: Channel, onPicked: (() -> Unit)? = null) {
-        val labels = channel.sources.map<Source, CharSequence> { it.longLabel() }.toTypedArray()
+        val labels = channel.sources.map<Source, CharSequence> { it.longLabel(context) }.toTypedArray()
         AlertDialog.Builder(context)
             .setTitle(channel.name)
             .setItems(labels) { _, which ->

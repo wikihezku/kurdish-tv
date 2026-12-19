@@ -29,4 +29,22 @@
     <string name="web_full">Full-screen video</string>
     <string name="web_page">Whole page. Press OK again for full-screen video.</string>
     <string name="web_no_video">No video found on this page yet. Use the arrows and OK to press play.</string>
+    <string name="language_button" translatable="false">Ziman · Language</string>
+    <string name="language">Language</string>
+    <string name="language_device">Device language</string>
+    <string name="list_broken">The downloaded channel list is broken, so the built-in list is shown.</string>
+    <string name="err_no_address">No list address is set.</string>
+    <string name="err_list_http">The list address answered with error %1$d.</string>
+    <string name="err_list_empty">The downloaded list has no channels.</string>
+    <string name="err_no_apk">The latest release has no app file.</string>
+    <string name="err_download_cut">The download stopped before the end.</string>
+    <string name="err_redirect">GitHub sent a redirect with no address.</string>
+    <string name="err_github_http">GitHub answered with error %1$d.</string>
+    <string name="err_redirects">Too many redirects.</string>
+    <string name="source_stream">Stream</string>
+    <string name="source_youtube">YouTube</string>
+    <string name="source_web">Web page</string>
+    <string name="source_stream_long">Direct stream</string>
+    <string name="source_youtube_long">YouTube (inside the app)</string>
+    <string name="source_web_long">Official page</string>
 </resources>

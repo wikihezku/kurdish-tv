@@ -22,7 +22,7 @@ class ChannelRepo(private val context: Context) {
             try {
                 return LoadResult(ChannelJson.parse(cache.readText()), true, null)
             } catch (e: Exception) {
-                warning = "The downloaded channel list is broken, so the built-in list is shown."
+                warning = context.getString(R.string.list_broken)
             }
         }
         val text = context.assets.open("channels.json").bufferedReader().use { it.readText() }
@@ -32,16 +32,16 @@ class ChannelRepo(private val context: Context) {
     // Runs on a background thread; throws with a readable message on failure
     fun download(): List<Channel> {
         val url = listUrl
-        if (url.isBlank()) throw IllegalStateException("No list address is set.")
+        if (url.isBlank()) throw AppError(R.string.err_no_address)
         val conn = URL(url).openConnection() as HttpURLConnection
         conn.connectTimeout = 10000
         conn.readTimeout = 15000
         try {
             val code = conn.responseCode
-            if (code != 200) throw IllegalStateException("The list address answered with error $code.")
+            if (code != 200) throw AppError(R.string.err_list_http, code)
             val text = conn.inputStream.bufferedReader().use { it.readText() }
             val channels = ChannelJson.parse(text)
-            if (channels.isEmpty()) throw IllegalStateException("The downloaded list has no channels.")
+            if (channels.isEmpty()) throw AppError(R.string.err_list_empty)
             cache.writeText(text)
             return channels
         } finally {

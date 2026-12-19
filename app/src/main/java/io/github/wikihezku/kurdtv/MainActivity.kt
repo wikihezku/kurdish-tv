@@ -44,6 +44,7 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.update_button).setOnClickListener { update(manual = true) }
         findViewById<Button>(R.id.address_button).setOnClickListener { editAddress() }
+        findViewById<Button>(R.id.language_button).setOnClickListener { chooseLanguage() }
         appUpdateButton = findViewById(R.id.app_update_button)
         appUpdateButton.setOnClickListener { appUpdate?.let { askToUpdate(it) } }
 
@@ -79,7 +80,7 @@ class MainActivity : AppCompatActivity() {
                 show(it)
                 setStatus(getString(R.string.updated, it.size))
             }.onFailure {
-                setStatus(getString(R.string.update_failed, it.message ?: it.javaClass.simpleName, adapter.itemCount))
+                setStatus(getString(R.string.update_failed, it.describe(this@MainActivity), adapter.itemCount))
             }
         }
     }
@@ -93,7 +94,7 @@ class MainActivity : AppCompatActivity() {
                 appUpdateButton.visibility = if (found == null) View.GONE else View.VISIBLE
                 if (found != null) appUpdateButton.text = getString(R.string.app_update, found.versionName)
             }.onFailure {
-                appNote = getString(R.string.app_check_failed, it.message ?: it.javaClass.simpleName)
+                appNote = getString(R.string.app_check_failed, it.describe(this@MainActivity))
                 setStatus(mainStatus)
             }
         }
@@ -136,9 +137,24 @@ class MainActivity : AppCompatActivity() {
                 setStatus(getString(R.string.status_count, adapter.itemCount))
                 Updater.install(this@MainActivity, file)
             }.onFailure {
-                setStatus(getString(R.string.app_download_failed, it.message ?: it.javaClass.simpleName))
+                setStatus(getString(R.string.app_download_failed, it.describe(this@MainActivity)))
             }
         }
+    }
+
+    // Kurmancî, English, or the device's language; the screen redraws in the new language
+    private fun chooseLanguage() {
+        val tags = arrayOf(Lang.KURMANCI, Lang.ENGLISH, "")
+        val names = arrayOf<CharSequence>("Kurmancî", "English", getString(R.string.language_device))
+        val current = tags.indexOf(Lang.chosen()).coerceAtLeast(2)
+        AlertDialog.Builder(this)
+            .setTitle(R.string.language)
+            .setSingleChoiceItems(names, current) { dialog, which ->
+                dialog.dismiss()
+                if (which != current) Lang.choose(tags[which])
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun editAddress() {
@@ -193,8 +209,8 @@ class ChannelAdapter(
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val channel = items[position]
         holder.name.text = channel.name
-        holder.dialect.text = channel.dialect
-        holder.kind.text = channel.sources.joinToString(" · ") { it.shortLabel() }
+        holder.dialect.text = channel.dialect(holder.itemView.context)
+        holder.kind.text = channel.sources.joinToString(" · ") { it.shortLabel(holder.itemView.context) }
         holder.itemView.setOnClickListener { onOpen(channel) }
         holder.itemView.setOnLongClickListener {
             onChoose(channel)

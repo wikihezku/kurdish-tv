@@ -32,7 +32,7 @@ object Updater {
             val name = "${match.groupValues[1]}.${match.groupValues[2]}.${match.groupValues[3]}"
             return AppUpdate(code, name, asset.getString("browser_download_url"))
         }
-        throw IllegalStateException("The latest release has no app file.")
+        throw AppError(R.string.err_no_apk)
     }
 
     // Runs on a background thread; saves the app file in the app's cache
@@ -61,7 +61,7 @@ object Updater {
                             }
                         }
                     }
-                    if (total > 0 && done != total) throw IllegalStateException("The download stopped before the end.")
+                    if (total > 0 && done != total) throw AppError(R.string.err_download_cut)
                 }
             }
         } finally {
@@ -104,17 +104,17 @@ object Updater {
             conn.setRequestProperty("User-Agent", "kurdish-tv/${BuildConfig.VERSION_NAME}")
             val code = conn.responseCode
             if (code in 300..399) {
-                val next = conn.getHeaderField("Location") ?: throw IllegalStateException("GitHub sent a redirect with no address.")
+                val next = conn.getHeaderField("Location") ?: throw AppError(R.string.err_redirect)
                 conn.disconnect()
                 current = URL(current, next)
                 return@repeat
             }
             if (code != 200) {
                 conn.disconnect()
-                throw IllegalStateException("GitHub answered with error $code.")
+                throw AppError(R.string.err_github_http, code)
             }
             return conn
         }
-        throw IllegalStateException("Too many redirects.")
+        throw AppError(R.string.err_redirects)
     }
 }

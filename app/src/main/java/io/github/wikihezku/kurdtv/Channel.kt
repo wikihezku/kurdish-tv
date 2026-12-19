@@ -1,5 +1,6 @@
 package io.github.wikihezku.kurdtv
 
+import android.content.Context
 import android.net.Uri
 import org.json.JSONObject
 
@@ -11,19 +12,24 @@ data class Source(
     val youtubeChannel: String = "",
     val youtubeVideo: String = "",
     val label: String = "",
+    val labelKu: String = "",
 ) {
+    private fun label(context: Context): String =
+        if (Lang.isKurmanci(context) && labelKu.isNotBlank()) labelKu else label
+
     // Short name shown on the channel card
-    fun shortLabel(): String = when (type) {
-        SourceType.HLS -> "Stream"
-        SourceType.YOUTUBE -> "YouTube"
-        SourceType.WEB -> label.ifBlank { "Web page" }
+    fun shortLabel(context: Context): String = when (type) {
+        SourceType.HLS -> context.getString(R.string.source_stream)
+        SourceType.YOUTUBE -> context.getString(R.string.source_youtube)
+        SourceType.WEB -> label(context).ifBlank { context.getString(R.string.source_web) }
     }
 
     // Longer name shown in the source chooser
-    fun longLabel(): String = when (type) {
-        SourceType.HLS -> "Direct stream"
-        SourceType.YOUTUBE -> "YouTube (inside the app)"
-        SourceType.WEB -> label.ifBlank { "Official page" } + " (" + (Uri.parse(url).host ?: url) + ")"
+    fun longLabel(context: Context): String = when (type) {
+        SourceType.HLS -> context.getString(R.string.source_stream_long)
+        SourceType.YOUTUBE -> context.getString(R.string.source_youtube_long)
+        SourceType.WEB -> label(context).ifBlank { context.getString(R.string.source_web_long) } +
+            " (" + (Uri.parse(url).host ?: url) + ")"
     }
 }
 
@@ -31,9 +37,13 @@ data class Channel(
     val id: String,
     val name: String,
     val dialect: String,
+    val dialectKu: String,
     val note: String,
     val sources: List<Source>,
-)
+) {
+    fun dialect(context: Context): String =
+        if (Lang.isKurmanci(context) && dialectKu.isNotBlank()) dialectKu else dialect
+}
 
 object ChannelJson {
     fun parse(text: String): List<Channel> {
@@ -59,6 +69,7 @@ object ChannelJson {
                             youtubeChannel = s.optString("channel"),
                             youtubeVideo = s.optString("video"),
                             label = s.optString("label"),
+                            labelKu = s.optString("label_ku"),
                         )
                     )
                 }
@@ -69,6 +80,7 @@ object ChannelJson {
                     id = o.getString("id"),
                     name = o.getString("name"),
                     dialect = o.optString("dialect"),
+                    dialectKu = o.optString("dialect_ku"),
                     note = o.optString("note"),
                     sources = sources,
                 )
