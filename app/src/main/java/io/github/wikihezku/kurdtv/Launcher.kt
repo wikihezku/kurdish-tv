@@ -32,7 +32,8 @@ object Launcher {
     }
 
     fun neighbor(channel: Channel, step: Int): Channel? {
-        val list = ChannelStore.channels
+        val shown = ChannelStore.visible
+        val list = if (shown.any { it.id == channel.id }) shown else ChannelStore.channels
         val i = list.indexOfFirst { it.id == channel.id }
         if (i < 0 || list.isEmpty()) return null
         return list[((i + step) % list.size + list.size) % list.size]

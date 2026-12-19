@@ -12,6 +12,7 @@ Each channel plays from the channel's own official source, in this order of pref
 
 ## Using the remote
 
+- The **All channels**, **Kurmancî** and **Soranî** buttons above the channels filter the list. The app remembers your choice.
 - **OK** on a channel plays its first source.
 - **Hold OK** on a channel to choose another source, for example the official page instead of YouTube.
 - In the player, **Channel up / Channel down** switch to the previous or next channel.

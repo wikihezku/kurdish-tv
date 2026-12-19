@@ -47,4 +47,7 @@
     <string name="source_stream_long">Direct stream</string>
     <string name="source_youtube_long">YouTube (inside the app)</string>
     <string name="source_web_long">Official page</string>
+    <string name="filter_all">All channels</string>
+    <string name="filter_kurmanci">Kurmancî</string>
+    <string name="filter_sorani">Soranî</string>
 </resources>

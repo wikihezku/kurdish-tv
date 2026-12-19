@@ -26,6 +26,8 @@ class MainActivity : AppCompatActivity() {
     private var downloading = false
     private var mainStatus: CharSequence = ""
     private var appNote: String? = null
+    private var allChannels: List<Channel> = emptyList()
+    private lateinit var filterButtons: Map<String, Button>
     private val adapter = ChannelAdapter(
         onOpen = { Launcher.open(this, it) },
         onChoose = { Launcher.choose(this, it) },
@@ -46,6 +48,12 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.address_button).setOnClickListener { editAddress() }
         findViewById<Button>(R.id.language_button).setOnClickListener { chooseLanguage() }
         appUpdateButton = findViewById(R.id.app_update_button)
+        filterButtons = mapOf(
+            FILTER_ALL to findViewById(R.id.filter_all),
+            FILTER_KURMANCI to findViewById(R.id.filter_kurmanci),
+            FILTER_SORANI to findViewById(R.id.filter_sorani),
+        )
+        filterButtons.forEach { (key, button) -> button.setOnClickListener { setFilter(key) } }
         appUpdateButton.setOnClickListener { appUpdate?.let { askToUpdate(it) } }
 
         val local = repo.loadLocal()
@@ -62,9 +70,34 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun show(channels: List<Channel>) {
+        allChannels = channels
         ChannelStore.channels = channels
-        adapter.submit(channels)
-        grid.post { grid.getChildAt(0)?.requestFocus() }
+        applyFilter(focusGrid = true)
+    }
+
+    private val filter: String
+        get() = getSharedPreferences("settings", MODE_PRIVATE).getString("filter", FILTER_ALL) ?: FILTER_ALL
+
+    private fun setFilter(key: String) {
+        getSharedPreferences("settings", MODE_PRIVATE).edit().putString("filter", key).apply()
+        applyFilter(focusGrid = false)
+    }
+
+    // Shows all channels, or only those whose dialects include Kurmancî or Soranî
+    private fun applyFilter(focusGrid: Boolean) {
+        val key = filter
+        val shown = when (key) {
+            FILTER_KURMANCI -> allChannels.filter { it.speaks("Kurmanc") }
+            FILTER_SORANI -> allChannels.filter { it.speaks("Soran") }
+            else -> allChannels
+        }
+        ChannelStore.visible = shown
+        adapter.submit(shown)
+        filterButtons.forEach { (k, button) ->
+            button.isSelected = k == key
+            button.alpha = if (k == key) 1f else 0.55f
+        }
+        if (focusGrid) grid.post { grid.getChildAt(0)?.requestFocus() }
     }
 
     // Fetches the newest list; failures are always shown, never hidden
@@ -80,7 +113,7 @@ class MainActivity : AppCompatActivity() {
                 show(it)
                 setStatus(getString(R.string.updated, it.size))
             }.onFailure {
-                setStatus(getString(R.string.update_failed, it.describe(this@MainActivity), adapter.itemCount))
+                setStatus(getString(R.string.update_failed, it.describe(this@MainActivity), allChannels.size))
             }
         }
     }
@@ -134,7 +167,7 @@ class MainActivity : AppCompatActivity() {
             downloading = false
             appUpdateButton.isEnabled = true
             result.onSuccess { file ->
-                setStatus(getString(R.string.status_count, adapter.itemCount))
+                setStatus(getString(R.string.status_count, allChannels.size))
                 Updater.install(this@MainActivity, file)
             }.onFailure {
                 setStatus(getString(R.string.app_download_failed, it.describe(this@MainActivity)))
@@ -179,6 +212,10 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 }
+
+private const val FILTER_ALL = "all"
+private const val FILTER_KURMANCI = "kurmanci"
+private const val FILTER_SORANI = "sorani"
 
 class ChannelAdapter(
     private val onOpen: (Channel) -> Unit,

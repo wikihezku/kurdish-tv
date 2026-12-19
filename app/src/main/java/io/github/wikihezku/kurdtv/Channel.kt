@@ -43,6 +43,8 @@ data class Channel(
     val note: String,
     val sources: List<Source>,
 ) {
+    fun speaks(dialect: String): Boolean = this.dialect.contains(dialect, ignoreCase = true)
+
     fun dialect(context: Context): String =
         if (Lang.isKurmanci(context) && dialectKu.isNotBlank()) dialectKu else dialect
 }

@@ -53,6 +53,9 @@ class ChannelRepo(private val context: Context) {
 object ChannelStore {
     var channels: List<Channel> = emptyList()
 
+    // The channels the main screen shows under its current filter
+    var visible: List<Channel> = emptyList()
+
     fun find(context: Context, id: String?): Channel? {
         if (channels.isEmpty()) channels = ChannelRepo(context).loadLocal().channels
         return channels.firstOrNull { it.id == id }
