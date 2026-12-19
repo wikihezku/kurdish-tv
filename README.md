@@ -33,6 +33,11 @@ Each channel has an `id`, a `name`, a `dialect`, and one or more `sources`:
 {"type": "web", "url": "https://example.org/live", "label": "Official page"}
 ```
 
+Optional fields:
+
+- `"label_ku"` on a source and `"dialect_ku"` on a channel: the Kurmancî text shown when the app is in Kurmancî.
+- `"select"` on a web source: the text of the page's own button for this channel. Use it when one page plays several channels, as Speda's live page does; the app presses that button after the page opens.
+
 Each new build carries the newest list. Every time it starts, the app also downloads `app/src/main/assets/channels.json`
 from `main` on GitHub, so a change to that file reaches the TV without a new build.
 **List address** sets another address; **Default** goes back to GitHub, and an empty address uses only the built-in list.

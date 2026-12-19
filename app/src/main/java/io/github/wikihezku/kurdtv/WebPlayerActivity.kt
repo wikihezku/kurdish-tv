@@ -21,6 +21,7 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
+import org.json.JSONObject
 import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.sign
@@ -97,6 +98,10 @@ class WebPlayerActivity : AppCompatActivity() {
                 if (!pageError) message.visibility = View.GONE
                 if (source?.type == SourceType.WEB) runFill(if (fillWanted) "true" else "false", null)
                 view.evaluateJavascript(SOUND_JS, null)
+                val select = source?.select.orEmpty()
+                if (select.isNotBlank()) {
+                    view.evaluateJavascript(SELECT_JS.replace("__TEXT__", JSONObject.quote(select)), null)
+                }
             }
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
@@ -349,6 +354,41 @@ class WebPlayerActivity : AppCompatActivity() {
         private const val POINTER_IDLE_MS = 6000L
         private const val LONG_PRESS_MS = 700L
         private const val STEP_DP = 10f
+
+        // Presses the page's own button for this channel, for pages that show several channels;
+        // the last match wins because channel lists sit below the player; a check page in front is waited out
+        private val SELECT_JS = """
+            (function(text){
+              if (window.__ktvSelect) return;
+              window.__ktvSelect = true;
+              var want = text.trim().toLowerCase(), n = 0;
+              // Pressed once per player; a page that reloads after the press isn't pressed again
+              try { if (sessionStorage.getItem('ktv-select') === want) return; } catch (e) {}
+              function clickable(e){
+                for (var p = e; p && p !== document.body; p = p.parentElement) {
+                  var t = p.tagName;
+                  if (t === 'A' || t === 'BUTTON' || p.getAttribute('role') === 'button' ||
+                      p.hasAttribute('onclick') || window.getComputedStyle(p).cursor === 'pointer') return p;
+                }
+                return null;
+              }
+              var timer = setInterval(function(){
+                n++;
+                var found = [], all = document.body ? document.body.getElementsByTagName('*') : [];
+                for (var i = 0; i < all.length; i++) {
+                  var own = '';
+                  for (var c = all[i].firstChild; c; c = c.nextSibling) if (c.nodeType === 3) own += c.nodeValue;
+                  if (own.trim().toLowerCase() === want) { var k = clickable(all[i]); if (k) found.push(k); }
+                }
+                if (found.length) {
+                  clearInterval(timer);
+                  try { sessionStorage.setItem('ktv-select', want); } catch (e) {}
+                  found[found.length - 1].click();
+                }
+                else if (n >= 25) clearInterval(timer);
+              }, 1000);
+            })(__TEXT__);
+        """.trimIndent()
 
         // Turns the sound on for the page's videos during the first 40 seconds,
         // because many players start muted

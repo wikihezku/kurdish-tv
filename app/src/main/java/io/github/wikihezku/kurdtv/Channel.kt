@@ -13,6 +13,8 @@ data class Source(
     val youtubeVideo: String = "",
     val label: String = "",
     val labelKu: String = "",
+    // Text of the button on the page that switches to this channel
+    val select: String = "",
 ) {
     private fun label(context: Context): String =
         if (Lang.isKurmanci(context) && labelKu.isNotBlank()) labelKu else label
@@ -70,6 +72,7 @@ object ChannelJson {
                             youtubeVideo = s.optString("video"),
                             label = s.optString("label"),
                             labelKu = s.optString("label_ku"),
+                            select = s.optString("select"),
                         )
                     )
                 }

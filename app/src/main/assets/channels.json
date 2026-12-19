@@ -494,6 +494,51 @@
           "url": "https://afarin.tv/"
         }
       ]
+    },
+    {
+      "id": "speda-tv",
+      "name": "Speda TV",
+      "dialect": "Soranî, Kurmancî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.speda.net/kr/live/",
+          "label": "Official live page",
+          "label_ku": "Rûpela weşana zindî ya resmî",
+          "select": "Speda TV"
+        }
+      ]
+    },
+    {
+      "id": "speda-drama",
+      "name": "Speda Drama",
+      "dialect": "Soranî, Kurmancî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.speda.net/kr/live/",
+          "label": "Official live page",
+          "label_ku": "Rûpela weşana zindî ya resmî",
+          "select": "Speda Drama"
+        }
+      ]
+    },
+    {
+      "id": "cihan",
+      "name": "Cihan TV",
+      "dialect": "Kurdish",
+      "dialect_ku": "Kurdî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.cihanhd.com/",
+          "label": "Official live page",
+          "label_ku": "Rûpela weşana zindî ya resmî"
+        }
+      ]
     }
   ]
 }
