@@ -71,7 +71,8 @@
         {
           "type": "web",
           "url": "https://www.kurdistan24.net/ckb/live",
-          "label": "Official page, Soranî"
+          "label": "Official page, Soranî",
+          "label_ku": "Rûpela resmî, Soranî"
         }
       ]
     },
@@ -88,7 +89,8 @@
         {
           "type": "web",
           "url": "https://www.youtube.com/@ronahich/live",
-          "label": "YouTube page"
+          "label": "YouTube page",
+          "label_ku": "Rûpela YouTubeê"
         }
       ]
     },
@@ -109,12 +111,14 @@
         {
           "type": "web",
           "url": "https://www.tabii.com/tr/watch/live/trtkurdi",
-          "label": "tabii"
+          "label": "tabii",
+          "label_ku": "tabii"
         },
         {
           "type": "web",
           "url": "https://www.youtube.com/@trtkurdi/live",
-          "label": "YouTube page"
+          "label": "YouTube page",
+          "label_ku": "Rûpela YouTubeê"
         }
       ]
     },
@@ -127,7 +131,8 @@
         {
           "type": "web",
           "url": "https://www.youtube.com/@sterktvzindi/live",
-          "label": "YouTube page"
+          "label": "YouTube page",
+          "label_ku": "Rûpela YouTubeê"
         },
         {
           "type": "web",
@@ -143,6 +148,7 @@
       "id": "medya-haber",
       "name": "Medya Haber TV",
       "dialect": "Kurmancî, Turkish",
+      "dialect_ku": "Kurmancî, Tirkî",
       "note": "",
       "sources": [
         {
@@ -168,7 +174,8 @@
         {
           "type": "web",
           "url": "https://www.youtube.com/@nucenutv/live",
-          "label": "YouTube page"
+          "label": "YouTube page",
+          "label_ku": "Rûpela YouTubeê"
         }
       ]
     },
@@ -201,12 +208,14 @@
         {
           "type": "web",
           "url": "https://ciratv.com/wesana-zindi/",
-          "label": "Official live page"
+          "label": "Official live page",
+          "label_ku": "Rûpela weşana zindî ya resmî"
         },
         {
           "type": "web",
           "url": "https://www.youtube.com/@ciratv/live",
-          "label": "YouTube page"
+          "label": "YouTube page",
+          "label_ku": "Rûpela YouTubeê"
         }
       ]
     },
@@ -242,6 +251,7 @@
       "id": "med-muzik",
       "name": "Med Müzik",
       "dialect": "Kurmancî (music)",
+      "dialect_ku": "Kurmancî (muzîk)",
       "note": "Music",
       "sources": [
         {
@@ -279,7 +289,22 @@
         {
           "type": "web",
           "url": "https://www.youtube.com/c/KurdistanTVofficial/live",
-          "label": "YouTube page"
+          "label": "YouTube page",
+          "label_ku": "Rûpela YouTubeê"
+        }
+      ]
+    },
+    {
+      "id": "kurdsat",
+      "name": "Kurdsat",
+      "dialect": "Soranî",
+      "note": "",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.kurdsat.tv/ckb/watch-live",
+          "label": "Official live page",
+          "label_ku": "Rûpela weşana zindî ya resmî"
         }
       ]
     },
@@ -308,7 +333,8 @@
         {
           "type": "web",
           "url": "https://www.kurdmax.tv/live-stream?lang=ku",
-          "label": "Official live page, Kurmancî"
+          "label": "Official live page, Kurmancî",
+          "label_ku": "Rûpela weşana zindî ya resmî, Kurmancî"
         },
         {
           "type": "hls",
@@ -321,7 +347,8 @@
         {
           "type": "web",
           "url": "https://www.kurdmax.tv/live-stream",
-          "label": "Official live page, Soranî"
+          "label": "Official live page, Soranî",
+          "label_ku": "Rûpela weşana zindî ya resmî, Soranî"
         }
       ]
     },
@@ -409,6 +436,7 @@
       "id": "kirkuk-tv",
       "name": "Kirkuk TV",
       "dialect": "Kurdish, Turkmen, Arabic",
+      "dialect_ku": "Kurdî, Tirkmenî, Erebî",
       "note": "",
       "sources": [
         {
@@ -425,6 +453,7 @@
       "id": "komala",
       "name": "Komala TV",
       "dialect": "Soranî, Persian",
+      "dialect_ku": "Soranî, Farisî",
       "note": "",
       "sources": [
         {
@@ -453,6 +482,7 @@
       "id": "afarin",
       "name": "Afarin TV",
       "dialect": "Kurdish",
+      "dialect_ku": "Kurdî",
       "note": "",
       "sources": [
         {
