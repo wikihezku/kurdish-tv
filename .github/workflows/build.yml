@@ -49,8 +49,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --cleanup-tag --yes || true
+          # GitHub removes the old tag in the background; waiting keeps it from catching the new one
+          sleep 15
           gh release create latest "${{ steps.apk.outputs.file }}" \
             --target "$GITHUB_SHA" \
             --title "Latest build (0.1.${GITHUB_RUN_NUMBER})" \
             --notes "Newest app file built from main. Download the .apk file below and install it on your TV (see the README)." \
             --prerelease
+          # The app's updater only sees a published release, so a draft is published here
+          sleep 10
+          if [ "$(gh release view latest --json isDraft --jq .isDraft)" = "true" ]; then
+            gh release edit latest --draft=false
+          fi
+          gh release view latest --json isDraft,tagName,assets --jq '{isDraft, tagName, assets: [.assets[].name]}'
