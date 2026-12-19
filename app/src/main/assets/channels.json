@@ -306,6 +306,11 @@
       "note": "",
       "sources": [
         {
+          "type": "web",
+          "url": "https://www.kurdmax.tv/live-stream?lang=ku",
+          "label": "Official live page, Kurmancî"
+        },
+        {
           "type": "hls",
           "url": "https://stream.kurdmax.tv/app/kurdmax-sorani1/ts:playlist.m3u8"
         },
@@ -315,7 +320,8 @@
         },
         {
           "type": "web",
-          "url": "https://www.kurdmax.tv/live-stream"
+          "url": "https://www.kurdmax.tv/live-stream",
+          "label": "Official live page, Soranî"
         }
       ]
     },
@@ -368,18 +374,6 @@
         {
           "type": "web",
           "url": "https://www.peyam.net/live.aspx"
-        }
-      ]
-    },
-    {
-      "id": "speda-drama",
-      "name": "Speda Drama",
-      "dialect": "Soranî, Kurmancî",
-      "note": "",
-      "sources": [
-        {
-          "type": "web",
-          "url": "https://www.speda.net/tv2/"
         }
       ]
     },
@@ -452,18 +446,6 @@
         {
           "type": "web",
           "url": "https://sepehrtv.ir/live/sahar3"
-        }
-      ]
-    },
-    {
-      "id": "4kurd",
-      "name": "4 Kurd",
-      "dialect": "Soranî",
-      "note": "",
-      "sources": [
-        {
-          "type": "web",
-          "url": "https://www.persianagroup.tv/live.html?ch=kurd4"
         }
       ]
     },
